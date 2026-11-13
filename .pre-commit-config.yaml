@@ -1,0 +1,10 @@
+# See agent_docs/testing.md — compile + test before commit.
+repos:
+  - repo: local
+    hooks:
+      - id: mvn-compile-test
+        name: Maven compile and test
+        entry: scripts/pre-commit-mvn.sh
+        language: script
+        pass_filenames: false
+        always_run: true

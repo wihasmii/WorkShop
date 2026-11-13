@@ -1,0 +1,15 @@
+/target/
+/.jdks/
+*.iml
+/.idea/
+*.class
+.DS_Store
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.enc
+.nexus-sync/
+**/secrets/
+*.pem
+*.key

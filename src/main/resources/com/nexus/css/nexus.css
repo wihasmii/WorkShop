@@ -1,0 +1,165 @@
+.root {
+    -fx-font-family: system-ui, sans-serif;
+    -fx-font-size: 14px;
+}
+
+.section-label {
+    -fx-font-weight: bold;
+}
+
+/* CalendarFX entry chips assigned in code via Entry.getStyleClass().add("work-block") */
+.work-block {
+    -fx-background-color: rgba(70, 130, 200, 0.35);
+}
+
+.work-block-assigned {
+    -fx-background-color: rgba(50, 120, 200, 0.55);
+    -fx-font-weight: bold;
+}
+
+.work-block-drop-target {
+    -fx-background-color: rgba(70, 130, 200, 0.2);
+    -fx-border-color: rgba(50, 100, 180, 0.6);
+    -fx-border-radius: 4;
+}
+
+.week-slot-block {
+    -fx-background-color: rgba(120, 120, 180, 0.45);
+    -fx-background-radius: 4;
+    -fx-padding: 2 4 2 4;
+    -fx-font-size: 11px;
+}
+
+.week-slot-block.work-slot-selected {
+    -fx-background-color: rgba(50, 100, 200, 0.75);
+    -fx-text-fill: white;
+}
+
+.week-slot-work {
+    -fx-border-color: rgba(30, 80, 160, 0.9);
+    -fx-border-width: 1;
+}
+
+.week-event-block {
+    -fx-background-color: rgba(200, 140, 60, 0.55);
+    -fx-background-radius: 4;
+    -fx-padding: 2 4 2 4;
+    -fx-font-size: 11px;
+    -fx-border-color: rgba(160, 100, 30, 0.85);
+    -fx-border-width: 1;
+}
+
+.calendar-day-cell {
+    -fx-min-width: 36px;
+    -fx-min-height: 32px;
+    -fx-alignment: center;
+}
+
+.calendar-day-has-events {
+    -fx-background-color: rgba(255, 200, 120, 0.55);
+    -fx-background-radius: 4;
+}
+
+.calendar-day-selected {
+    -fx-border-color: rgba(30, 100, 200, 0.95);
+    -fx-border-width: 2;
+    -fx-border-radius: 4;
+}
+
+.calendar-day-other-month {
+    -fx-opacity: 0.38;
+}
+
+.form-error {
+    -fx-text-fill: #b00020;
+}
+
+.empty-state {
+    -fx-text-fill: #555555;
+    -fx-font-style: italic;
+    -fx-padding: 16 12 16 12;
+    -fx-alignment: center;
+}
+
+/* v2.2 — priority glyph color only (no horizon palette) */
+.task-icon {
+    -fx-font-size: 13px;
+    -fx-min-width: 14px;
+    -fx-alignment: center;
+}
+
+.task-icon-row {
+    -fx-padding: 0 0 0 6;
+}
+
+.priority-icon-high {
+    -fx-text-fill: #c62828;
+    -fx-font-weight: bold;
+}
+
+.priority-icon-medium {
+    -fx-text-fill: #f9a825;
+    -fx-font-weight: bold;
+}
+
+.tree-cell.project-done {
+    -fx-text-fill: #888888;
+}
+
+.tree-cell.project-done:selected {
+    -fx-text-fill: #e0e0e0;
+}
+
+.list-cell.item-done {
+    -fx-text-fill: #888888;
+}
+
+.list-cell.item-done:selected {
+    -fx-text-fill: #e0e0e0;
+}
+
+.timeline-axis {
+    -fx-stroke: #9e9e9e;
+}
+
+.timeline-final-line {
+    -fx-stroke: #1565c0;
+    -fx-stroke-width: 2;
+}
+
+.timeline-task {
+    -fx-fill: #1565c0;
+}
+
+.timeline-child {
+    -fx-fill: #455a64;
+}
+
+.timeline-done {
+    -fx-opacity: 0.45;
+}
+
+.timeline-label {
+    -fx-font-size: 11px;
+}
+
+.project-color-bar {
+    -fx-min-width: 4px;
+    -fx-pref-width: 4px;
+    -fx-max-width: 4px;
+    -fx-min-height: 14px;
+    -fx-pref-height: 14px;
+    -fx-max-height: 14px;
+    -fx-background-radius: 1px;
+}
+
+.project-color-emerald { -fx-background-color: #00A86B; }
+.project-color-teal { -fx-background-color: #00695C; }
+.project-color-cyan { -fx-background-color: #00838F; }
+.project-color-sky { -fx-background-color: #0277BD; }
+.project-color-blue { -fx-background-color: #1565C0; }
+.project-color-indigo { -fx-background-color: #283593; }
+.project-color-violet { -fx-background-color: #6A1B9A; }
+.project-color-magenta { -fx-background-color: #C2187A; }
+.project-color-pink { -fx-background-color: #EC407A; }
+
