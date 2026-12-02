@@ -6,7 +6,7 @@
         <format>zip</format>
     </formats>
     <includeBaseDirectory>true</includeBaseDirectory>
-    <baseDirectory>nexus-${project.version}</baseDirectory>
+    <baseDirectory>workshop-${project.version}</baseDirectory>
     <fileSets>
         <fileSet>
             <directory>${project.build.directory}/dist/lib</directory>
@@ -32,9 +32,9 @@
     </fileSets>
     <files>
         <file>
-            <source>${project.basedir}/scripts/run-nexus.sh</source>
+            <source>${project.basedir}/scripts/run-workshop.sh</source>
             <outputDirectory>/</outputDirectory>
-            <destName>run-nexus.sh</destName>
+            <destName>run-workshop.sh</destName>
             <fileMode>0755</fileMode>
             <filtered>false</filtered>
         </file>

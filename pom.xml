@@ -4,19 +4,21 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>com.nexus</groupId>
-    <artifactId>nexus</artifactId>
+    <groupId>com.workshop</groupId>
+    <artifactId>workshop</artifactId>
     <version>0.1.0-SNAPSHOT</version>
     <packaging>jar</packaging>
-    <name>Nexus</name>
+    <name>WorkShop</name>
     <description>Offline calendar and tasks desktop app</description>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.release>21</maven.compiler.release>
         <javafx.version>21.0.2</javafx.version>
-        <!-- Native OpenJFX JARs (GridPane etc.); change to win/mac for other OS builds -->
+        <!-- Native OpenJFX JARs; overridden by OS profiles (linux default, win, mac). -->
         <javafx.platform>linux</javafx.platform>
+        <jpackage.skip>true</jpackage.skip>
+        <jpackage.type>app-image</jpackage.type>
         <junit.version>5.10.2</junit.version>
         <sqlite.version>3.45.1.0</sqlite.version>
         <ical4j.version>3.2.15</ical4j.version>
@@ -168,7 +170,7 @@
                 <artifactId>javafx-maven-plugin</artifactId>
                 <version>0.0.8</version>
                 <configuration>
-                    <mainClass>com.nexus/com.nexus.Main</mainClass>
+                    <mainClass>com.workshop/com.workshop.Main</mainClass>
                     <!-- Move every dependency onto module-path (removes stub javafx JARs from classpath) -->
                     <runtimePathOption>MODULEPATH</runtimePathOption>
                 </configuration>
@@ -252,4 +254,41 @@
             </plugin>
         </plugins>
     </build>
+
+    <profiles>
+        <!-- Default: Linux OpenJFX natives. Activate explicitly with -Plinux if needed. -->
+        <profile>
+            <id>linux</id>
+            <activation>
+                <activeByDefault>true</activeByDefault>
+            </activation>
+            <properties>
+                <javafx.platform>linux</javafx.platform>
+            </properties>
+        </profile>
+        <!-- Build on Windows hosts (or CI) with matching OpenJFX natives. -->
+        <profile>
+            <id>win</id>
+            <properties>
+                <javafx.platform>win</javafx.platform>
+            </properties>
+        </profile>
+        <!-- Build on macOS hosts (or CI) with matching OpenJFX natives. -->
+        <profile>
+            <id>mac</id>
+            <properties>
+                <javafx.platform>mac</javafx.platform>
+            </properties>
+        </profile>
+        <!--
+          End-user packaging via scripts/package-app.sh (jpackage).
+          Keeps normal mvn package as the developer zip; activate when building installers.
+        -->
+        <profile>
+            <id>package-app</id>
+            <properties>
+                <jpackage.skip>false</jpackage.skip>
+            </properties>
+        </profile>
+    </profiles>
 </project>

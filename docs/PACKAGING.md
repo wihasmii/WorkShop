@@ -1,9 +1,36 @@
-# Packaging and running Nexus
+# Packaging and running WorkShop
 
 ## Requirements
 
-- **JDK 21** (same major version as the build)
-- **Linux** OpenJFX classifiers in `pom.xml` (`javafx.platform=linux`). For Windows or macOS, rebuild with `win` or `mac` and matching native JavaFX artifacts.
+- **JDK 21** (same major version as the build) for **development** and developer zips
+- **Linux** OpenJFX classifiers in `pom.xml` by default (`-Plinux`). Use `-Pwin` or `-Pmac` on those hosts for native OpenJFX artifacts.
+
+## End-user Linux app (no terminal / no JDK)
+
+Bundles a trimmed Java runtime (`jlink`) with the module-path app. `ical4j` stays an automatic module on the module path (so it is not linked into the JVM image). The runtime must include `java.sql.rowset` (sqlite-jdbc) and `java.scripting` (JavaFX FXML); see `scripts/package-app.sh`.
+
+```bash
+# App directory (double-click / menu after install-desktop-entry)
+./scripts/package-app.sh
+
+# Installable .deb (menu entry + /usr/bin/workshop)
+WORKSHOP_PACKAGE_TYPE=deb ./scripts/package-app.sh
+```
+
+| Output | Description |
+|--------|-------------|
+| `target/jpackage/WorkShop/` | Runnable app image with `bin/WorkShop` and bundled `runtime/` |
+| `target/jpackage/WorkShop/bin/install-desktop-entry.sh` | Writes a user `~/.local/share/applications/WorkShop.desktop` |
+| `target/jpackage/workshop_*_amd64.deb` | Debian package installing under `/opt/workshop` |
+
+Launch without Maven:
+
+```bash
+target/jpackage/WorkShop/bin/WorkShop
+# or after desktop install / .deb: open "WorkShop" from the app menu
+```
+
+**Windows / macOS runway:** same script with `WORKSHOP_OS_PROFILE=win` or `mac` on a matching host (JavaFX natives are not cross-built). Installer types for those OS can wrap the same app layout later.
 
 ## Quick start (development)
 
@@ -19,36 +46,36 @@ Packaging assembles a **module-path** layout (not a single fat JAR). JavaFX and 
 
 ```bash
 ./mvnw package
-./scripts/run-nexus.sh
+./scripts/run-workshop.sh
 ```
 
 Artifacts:
 
 | Output | Description |
 |--------|-------------|
-| `target/nexus-0.1.0-SNAPSHOT.jar` | Application module JAR (manifest includes version) |
+| `target/workshop-0.1.0-SNAPSHOT.jar` | Application module JAR (manifest includes version) |
 | `target/dist/lib/` | Runtime dependency JARs (JavaFX, CalendarFX, SQLite, etc.) |
-| `target/nexus-0.1.0-SNAPSHOT-dist.zip` | Zip with `run-nexus.sh`, `lib/`, and this doc |
+| `target/workshop-0.1.0-SNAPSHOT-dist.zip` | Zip with `run-workshop.sh`, `lib/`, and this doc |
 
 After unpacking the zip:
 
 ```bash
-chmod +x run-nexus.sh
-./run-nexus.sh
+chmod +x run-workshop.sh
+./run-workshop.sh
 ```
 
 ### Manual launch (equivalent)
 
 ```bash
 MODULE_PATH="lib/ical4j.core-3.2.15.jar:target/dist/lib/*"
-java --module-path "$MODULE_PATH" -m com.nexus/com.nexus.Main
+java --module-path "$MODULE_PATH" -m com.workshop/com.workshop.Main
 ```
 
 Use colon-separated JAR paths on Linux (expand `lib/*` in a shell loop if needed).
 
 ## jlink vs module-path
 
-Nexus ships as a **module-path** app, not a **jlink** custom runtime.
+WorkShop ships as a **module-path** app, not a **jlink** custom runtime.
 
 | | **jlink** (not used) | **Module-path** (this project) |
 |--|----------------------|--------------------------------|
@@ -70,51 +97,51 @@ To use jlink later you would need a linkable modular ical4j (or a different recu
 |-----------|--------|
 | Editing Java/FXML/CSS in the repo; fast compile-and-run loop | `./mvnw javafx:run` |
 | IDE “Run” that delegates to Maven / same module path as dev | `javafx:run` (or IDE equivalent) |
-| **Smoke-test the artifact users get** after `mvn package` | `./scripts/run-nexus.sh` or unpacked dist zip |
-| Machine with **no Maven** (only JDK + zip) | `run-nexus.sh` from the dist zip |
-| Confirm **version in the window title** (`Nexus 0.1.0-SNAPSHOT`) | Packaged launch — manifest `Implementation-Version` is written at **package**; dev `javafx:run` often shows **`Nexus dev`** via `AppInfo` |
-| Reproduce a bug with the **exact** classpath layout documented for support | `run-nexus.sh` / manual `java --module-path ...` |
-| Launch with **JVM flags** you will document for users (`-Dnexus.db.url`, memory, debug agents) on the same command line as production | Packaged `java` invocation (add flags to `run-nexus.sh` or your shell alias) |
-| Automated **post-package** check in CI (optional) | `mvn package` then `run-nexus.sh` (headless smoke may need separate harness later) |
+| **Smoke-test the artifact users get** after `mvn package` | `./scripts/run-workshop.sh` or unpacked dist zip |
+| Machine with **no Maven** (only JDK + zip) | `run-workshop.sh` from the dist zip |
+| Confirm **version in the window title** (`WorkShop 0.1.0-SNAPSHOT`) | Packaged launch — manifest `Implementation-Version` is written at **package**; dev `javafx:run` often shows **`WorkShop dev`** via `AppInfo` |
+| Reproduce a bug with the **exact** classpath layout documented for support | `run-workshop.sh` / manual `java --module-path ...` |
+| Launch with **JVM flags** you will document for users (`-Dworkshop.db.url`, memory, debug agents) on the same command line as production | Packaged `java` invocation (add flags to `run-workshop.sh` or your shell alias) |
+| Automated **post-package** check in CI (optional) | `mvn package` then `run-workshop.sh` (headless smoke may need separate harness later) |
 
-**You do not need `javafx:run` when** you only want to validate packaging, hand a build to another machine, or match the README/dist instructions—use `package` + `run-nexus.sh` (or the zip) instead.
+**You do not need `javafx:run` when** you only want to validate packaging, hand a build to another machine, or match the README/dist instructions—use `package` + `run-workshop.sh` (or the zip) instead.
 
-Both paths use the **same** default database (`~/.nexus/nexus.db`) and application code; they differ in **how the JVM classpath/module path is assembled**, not in product behavior.
+Both paths use the **same** default database (`~/.workshop/workshop.db`) and application code; they differ in **how the JVM classpath/module path is assembled**, not in product behavior.
 
 ## Version
 
 - Maven `${project.version}` (currently `0.1.0-SNAPSHOT`) is written to the JAR manifest as `Implementation-Version`.
-- The window title shows **`Nexus <version>`** via `com.nexus.AppInfo`.
+- The window title shows **`WorkShop <version>`** via `com.workshop.AppInfo`.
 
 ## Database location and backup
 
 | Item | Value |
 |------|--------|
-| Default file | `~/.nexus/nexus.db` |
-| JDBC override | System property `nexus.db.url` (e.g. `jdbc:sqlite:/path/to/copy.db`) |
+| Default file | `~/.workshop/workshop.db` |
+| JDBC override | System property `workshop.db.url` (e.g. `jdbc:sqlite:/path/to/copy.db`) |
 | Tests | `jdbc:sqlite::memory:` |
 
-**Backup before upgrades:** copy the database file while Nexus is closed:
+**Backup before upgrades:** copy the database file while WorkShop is closed:
 
 ```bash
-cp ~/.nexus/nexus.db ~/.nexus/nexus.db.bak-$(date +%Y%m%d)
+cp ~/.workshop/workshop.db ~/.workshop/workshop.db.bak-$(date +%Y%m%d)
 ```
 
-**Restore:** replace `nexus.db` with the backup (app must not be running).
+**Restore:** replace `workshop.db` with the backup (app must not be running).
 
-Schema migrations run on startup via `SchemaMigrator` (`PRAGMA user_version`). Horizon v2: `docs/MIGRATION-horizon-v2.md`. Projects (v5): `docs/MIGRATION-projects-v2.3.md`. Backup before upgrading.
+Schema migrations run on startup via `SchemaMigrator` (`PRAGMA user_version`). Horizon v2: `docs/MIGRATION-horizon-v2.md`. Projects (v5): `docs/MIGRATION-projects-v2.3.md`. Product rename Nexus→WorkShop: `docs/MIGRATION-rename-workshop.md` (copies `~/.nexus/nexus.db` → `~/.workshop/workshop.db` when needed). Backup before upgrading.
 
 ## Optional overrides
 
 | Variable | Purpose |
 |----------|---------|
-| `JAVA_HOME` | JDK 21 used by `run-nexus.sh` |
-| `NEXUS_LIB_DIR` | Alternate `lib` directory (default `target/dist/lib`) |
-| `NEXUS_ICAL4J_JAR` | Alternate ical4j JAR path |
-| `nexus.db.url` | JVM system property for JDBC URL |
+| `JAVA_HOME` | JDK 21 used by `run-workshop.sh` |
+| `WORKSHOP_LIB_DIR` | Alternate `lib` directory (default `target/dist/lib`) |
+| `WORKSHOP_ICAL4J_JAR` | Alternate ical4j JAR path |
+| `workshop.db.url` | JVM system property for JDBC URL |
 
 Example custom DB:
 
 ```bash
-java --module-path ... -Dnexus.db.url=jdbc:sqlite:$HOME/nexus-test.db -m com.nexus/com.nexus.Main
+java --module-path ... -Dworkshop.db.url=jdbc:sqlite:$HOME/workshop-test.db -m com.workshop/com.workshop.Main
 ```

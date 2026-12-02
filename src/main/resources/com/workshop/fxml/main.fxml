@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            styleClass="app-shell"
+            fx:controller="com.workshop.ui.MainController">
+    <top>
+        <StackPane fx:id="appHeader" styleClass="app-header">
+            <HBox spacing="4.0" alignment="CENTER_LEFT" maxWidth="-Infinity" StackPane.alignment="CENTER_LEFT">
+                <ToggleButton fx:id="homeNav" text="Home"/>
+                <ToggleButton fx:id="scheduleNav" text="Schedule"/>
+                <ToggleButton fx:id="projectsNav" text="Projects"/>
+            </HBox>
+            <Label fx:id="appTitle" styleClass="app-title" text="WorkShop" StackPane.alignment="CENTER"/>
+            <Button fx:id="syncButton" text="Sync…" onAction="#onSync" StackPane.alignment="CENTER_RIGHT"/>
+        </StackPane>
+    </top>
+    <center>
+        <VBox>
+            <padding>
+                <Insets bottom="8.0" left="8.0" right="8.0" top="8.0"/>
+            </padding>
+            <TabPane fx:id="mainTabPane" styleClass="main-tabs" tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+            <Tab text="Home">
+                <fx:include fx:id="daily" source="daily_tab.fxml"/>
+            </Tab>
+            <Tab text="Schedule">
+                <fx:include fx:id="schedule" source="schedule_tab.fxml"/>
+            </Tab>
+            <Tab text="Projects">
+                <fx:include fx:id="projects" source="projects_tab.fxml"/>
+            </Tab>
+        </TabPane>
+        </VBox>
+    </center>
+</BorderPane>

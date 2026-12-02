@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=WorkShop
+Comment=Offline calendar and projects
+Exec=WorkShop
+Icon=WorkShop
+Terminal=false
+Type=Application
+Categories=Office;Calendar;ProjectManagement;
+StartupWMClass=com.workshop.Main

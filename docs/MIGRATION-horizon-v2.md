@@ -10,10 +10,10 @@ Applies automatically on app start via `DatabaseManager.initializeSchema()` → 
 
 ## Backup first (real DB)
 
-While Nexus is **closed**:
+While WorkShop is **closed**:
 
 ```bash
-cp ~/.nexus/nexus.db ~/.nexus/nexus.db.bak-$(date +%Y%m%d)
+cp ~/.workshop/workshop.db ~/.workshop/workshop.db.bak-$(date +%Y%m%d)
 ```
 
 See also `docs/PACKAGING.md`.
@@ -42,11 +42,11 @@ Legacy value `WEEKLY` is rejected by `Horizon.fromDb` if migration did not run.
 
 ## Rollback
 
-Restore the backup file over `~/.nexus/nexus.db` (app not running). There is no automatic reverse migration.
+Restore the backup file over `~/.workshop/workshop.db` (app not running). There is no automatic reverse migration.
 
 ## Verify
 
 ```bash
 ./mvnw test
-# optional: sqlite3 ~/.nexus/nexus.db "PRAGMA user_version; SELECT horizon, count(*) FROM tasks GROUP BY horizon;"
+# optional: sqlite3 ~/.workshop/workshop.db "PRAGMA user_version; SELECT horizon, count(*) FROM tasks GROUP BY horizon;"
 ```

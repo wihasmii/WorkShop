@@ -1,4 +1,4 @@
-module com.nexus {
+module com.workshop {
     requires javafx.base;
     requires javafx.controls;
     requires javafx.fxml;
@@ -11,9 +11,10 @@ module com.nexus {
     requires org.slf4j;
     requires java.sql;
 
-    opens com.nexus to javafx.graphics;
-    opens com.nexus.ui to javafx.fxml;
-    opens com.nexus.ui.dialog to javafx.fxml;
+    opens com.workshop to javafx.graphics;
+    opens com.workshop.ui to javafx.fxml;
+    opens com.workshop.ui.dialog to javafx.fxml;
 
-    exports com.nexus;
+    exports com.workshop;
+    exports com.workshop.sync;
 }

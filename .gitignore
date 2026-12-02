@@ -1,4 +1,5 @@
 /target/
+/target/jpackage/
 /.jdks/
 *.iml
 /.idea/
@@ -9,7 +10,7 @@
 *.db-wal
 *.db-shm
 *.enc
-.nexus-sync/
+.workshop-sync/
 **/secrets/
 *.pem
 *.key
