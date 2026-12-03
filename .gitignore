@@ -14,3 +14,11 @@
 **/secrets/
 *.pem
 *.key
+
+# Agent-facing docs (kept locally, not published)
+/AGENTS.md
+/CLAUDE.md
+/MEMORY.md
+/REVIEW-CHECKLIST.md
+/agent_docs/
+/.cursor/

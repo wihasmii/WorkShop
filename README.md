@@ -61,8 +61,6 @@ The sync folder only receives ciphertext. Passphrases are never stored there. Pr
 |-----|---------|
 | [`docs/PRD-WorkShop-MVP.md`](docs/PRD-WorkShop-MVP.md) | Product requirements |
 | [`docs/TechDesign-WorkShop-MVP.md`](docs/TechDesign-WorkShop-MVP.md) | Technical design |
-| [`AGENTS.md`](AGENTS.md) | Assistant / contributor roadmap |
-| [`MEMORY.md`](MEMORY.md) | Current phase notes |
 
 ## Database
 
